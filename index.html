@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valentina &amp; Daniel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@1,300&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, quiet, "weniger ist mehr" – wie die gedruckte Einladung
+   IDEA: die gefaltete Karte – eine ruhige Spalte auf Elfenbeinpapier
+   PICTURE: Gewächshaus der Location, Initialen V&D, feine olivgrüne Linien
+   COLOUR and TYPE: Elfenbein #fbf9f2, Oliv #606848, Tinte #3b3d31; Cormorant Garamond Light Italic für Überschriften + Alegreya Sans
+   LAYOUT: eine zentrierte Spalte, Sprachwahl davor, Formular ruhig in einer Spalte */
+:root{color-scheme:light;--bg:#fbf9f2;--paper:#fffdf8;--ink:#3b3d31;--soft:#6e7062;--olive:#606848;--line:#dcd9c8;--err:#8c3b2e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans",system-ui,sans-serif;font-weight:400;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+.script{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:300;color:var(--olive);line-height:1.1}
+a{color:var(--olive)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+
+/* Sprachwahl */
+#splash{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:24px;transition:opacity .6s ease}
+#splash.out{opacity:0;pointer-events:none}
+.sp{text-align:center;width:min(420px,100%)}
+.sp img{width:min(260px,62vw);margin:0 auto 18px}
+.sp .date{letter-spacing:.08em;color:var(--soft);font-size:15px;margin:0 0 40px}
+.langs{display:grid;gap:12px}
+.langs button{background:none;border:1px solid var(--olive);color:var(--olive);padding:13px 20px;min-height:48px;border-radius:999px;cursor:pointer;font-size:17px;transition:background .2s,color .2s}
+.langs button:hover{background:var(--olive);color:var(--bg)}
+.sp small{display:block;margin-top:26px;color:var(--soft);font-size:14px;line-height:1.5}
+
+/* Kopfzeile */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);display:flex;justify-content:space-between;align-items:center;padding:10px max(5vw,16px)}
+header .mono img{width:58px}
+.switch{display:flex;gap:2px}
+.switch button{background:none;border:0;padding:8px 10px;min-height:40px;cursor:pointer;color:var(--soft);font-size:14px;letter-spacing:.05em;border-radius:6px}
+.switch button[aria-pressed=true]{color:var(--olive);font-weight:700}
+
+main{max-width:720px;margin:0 auto;padding:0 max(5vw,18px) 40px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:clamp(34px,6.5vw,44px);text-align:center;margin:0 0 28px}
+.icon{width:110px;margin:0 auto 10px;opacity:.9}
+
+/* Start */
+.hero{text-align:center;padding-top:20px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.hero>*{margin:0!important}
+.hero .house{width:min(640px,100%);margin:0 auto}
+.hero h1{font-size:clamp(34px,7vw,46px)}
+.hero .lead{max-width:34em;font-size:18px;text-wrap:pretty}
+.hero .facts{margin-top:-12px!important}
+.facts{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;color:var(--soft);font-size:16px}
+.facts span{white-space:nowrap}
+.btn{display:inline-block;background:var(--olive);color:var(--bg);text-decoration:none;border:0;border-radius:999px;padding:14px 30px;min-height:48px;font-size:17px;cursor:pointer;letter-spacing:.02em}
+.btn:hover{background:#4f563b}
+.deadline{margin:14px 0 0;color:var(--soft);font-size:15px}
+
+/* Wann & Wo */
+.when{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:center;margin-bottom:28px}
+.when div{padding:20px 10px;background:var(--paper);border:1px solid var(--line);border-radius:4px}
+.when b{display:block;font-size:30px;font-weight:300;color:var(--olive);line-height:1.2}
+.when span{color:var(--soft);font-size:15px}
+.place{text-align:center}
+.place p{margin:0 0 6px}
+.place .note{color:var(--soft);font-size:16px;margin:16px auto 20px;max-width:30em}
+.ghost{display:inline-block;border:1px solid var(--olive);color:var(--olive);border-radius:999px;padding:11px 24px;text-decoration:none;font-size:16px;min-height:44px}
+.ghost:hover{background:var(--olive);color:var(--bg)}
+
+/* Anreise */
+.info{display:grid;gap:30px}
+.info h3{font-weight:700;font-size:14px;letter-spacing:.1em;color:var(--olive);margin:0 0 6px}
+.info p{margin:0 0 8px;text-wrap:pretty}
+.info .small{color:var(--soft);font-size:15px}
+
+/* Formular */
+form{display:grid;gap:30px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
+legend,.lbl{font-weight:500;font-size:17px;margin-bottom:10px;padding:0}
+.hint{color:var(--soft);font-size:15px;margin:-6px 0 4px}
+.choices{display:flex;flex-wrap:wrap;gap:10px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choice span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border:1px solid var(--line);background:var(--paper);border-radius:999px;font-size:16px;transition:all .15s}
+.choice input:checked+span{background:var(--olive);border-color:var(--olive);color:var(--bg)}
+.choice input:focus-visible+span{outline:2px solid var(--olive);outline-offset:3px}
+.big .choice{flex:1 1 220px}
+.big .choice span{min-height:56px;font-size:17px}
+input[type=text],input[type=tel],input[type=date],input[type=time],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:11px 13px;min-height:46px}
+input:focus,textarea:focus{outline:2px solid var(--olive);outline-offset:0;border-color:var(--olive)}
+textarea{min-height:96px;resize:vertical}
+label.f{display:grid;gap:5px;font-size:15px;color:var(--soft)}
+.person{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:16px;display:grid;gap:12px}
+.person .top{display:flex;justify-content:space-between;align-items:center}
+.person .top b{font-weight:500;color:var(--olive)}
+.rm{background:none;border:0;color:var(--soft);font-size:14px;cursor:pointer;text-decoration:underline;padding:8px;min-height:40px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.add{justify-self:start;background:none;border:1px dashed var(--olive);color:var(--olive);border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;font-size:16px}
+.add[disabled]{opacity:.4;cursor:default}
+.sub{display:grid;gap:26px;padding-left:16px;border-left:1px solid var(--line)}
+[hidden]{display:none!important}
+.error{color:var(--err);font-size:15px;margin:0}
+.send{justify-self:center;min-width:220px}
+.thanks{text-align:center;padding:20px 0}
+.thanks img{width:150px;margin:0 auto 10px}
+.thanks p{font-size:19px;max-width:26em;margin:0 auto}
+
+/* Kontakt */
+.contact{text-align:center}
+.wa{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:18px 0 8px}
+.contact .nums{color:var(--soft);font-size:15px}
+.contact .bye{font-size:clamp(28px,5.5vw,36px);margin:40px 0 0}
+footer{text-align:center;padding:10px 0 40px}
+footer img{width:90px;margin:0 auto;opacity:.85}
+
+@media(max-width:600px){
+  body{font-size:16px}
+  section{padding:44px 0}
+  .row,.row3{grid-template-columns:minmax(0,1fr)}
+  .row3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row3 label:last-child{grid-column:1/-1}
+  .when b{font-size:26px}
+  .sub{padding-left:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#splash{transition:none}}
+</style>
+</head>
+<body>
+
+<div id="splash" role="dialog" aria-label="Sprache / Gjuha / Language">
+  <div class="sp">
+    <img src="img/initialen.png" alt="V &amp; D">
+    <p class="date">10 · 07 · 2027</p>
+    <div class="langs">
+      <button type="button" data-lang="de">Deutsch</button>
+      <button type="button" data-lang="sq">Shqip</button>
+      <button type="button" data-lang="en">English</button>
+    </div>
+    <small>Sprache wählen · Zgjidhni gjuhën · Choose your language</small>
+  </div>
+</div>
+
+<header>
+  <a href="#top" class="mono" aria-label="Valentina &amp; Daniel"><img src="img/initialen.png" alt="V &amp; D"></a>
+  <nav class="switch" aria-label="Language">
+    <button type="button" data-lang="de">DE</button>
+    <button type="button" data-lang="sq">SQ</button>
+    <button type="button" data-lang="en">EN</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="house" src="img/gewaechshaus.webp" alt="" width="1400" height="779">
+    <h1 class="script">Valentina &amp; Daniel</h1>
+    <p class="lead" data-t="invite"></p>
+    <div class="facts"><span data-t="dateLong"></span><span>Hoteli Gjuetise</span><span data-t="country"></span></div>
+    <a class="btn" href="#rsvp" data-t="toRsvp"></a>
+    <p class="deadline" data-t="deadline"></p>
+  </section>
+
+  <section id="where">
+    <img class="icon" src="img/ringe.png" alt="">
+    <h2 class="script" data-t="whereTitle"></h2>
+    <div class="when">
+      <div><b>17:30</b><span data-t="arrival"></span></div>
+      <div><b>18:00</b><span data-t="ceremony"></span></div>
+    </div>
+    <div class="place">
+      <p><strong>Hoteli Gjuetise</strong></p>
+      <p>Rruga Shaban Arifi, 4503 Shëngjin, Lezhë</p>
+      <p data-t="countryOnly"></p>
+      <p class="note" data-t="outside"></p>
+      <a class="ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Hoteli+Gjuetise+Shengjin+Lezhe" target="_blank" rel="noopener" data-t="maps"></a>
+    </div>
+  </section>
+
+  <section id="travel">
+    <h2 class="script" data-t="travelTitle"></h2>
+    <div class="info">
+      <div><h3 data-t="hAirport"></h3><p data-t="airport"></p></div>
+      <div><h3 data-t="hTransfer"></h3><p data-t="transfer"></p></div>
+      <div><h3 data-t="hStay"></h3>
+        <p data-t="stayHotel"></p>
+        <p data-t="stayShengjin"></p>
+        <p class="small" data-t="stayPrice"></p>
+        <p class="small" data-t="stayOther"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp">
+    <img class="icon" src="img/glaeser.png" alt="">
+    <h2 class="script" data-t="rsvpTitle"></h2>
+    <p class="deadline" style="text-align:center;margin:-14px 0 30px" data-t="deadline"></p>
+
+    <form id="form" novalidate>
+      <fieldset class="big">
+        <legend data-t="qComing"></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="coming" value="yes"><span data-t="yes"></span></label>
+          <label class="choice"><input type="radio" name="coming" value="no"><span data-t="no"></span></label>
+        </div>
+      </fieldset>
+
+      <!-- Absage -->
+      <div id="noBox" hidden>
+        <label class="f"><span data-t="yourName"></span><input type="text" id="noName" autocomplete="name"></label>
+      </div>
+
+      <!-- Zusage -->
+      <div id="yesBox" hidden style="display:grid;gap:30px">
+        <fieldset>
+          <legend data-t="who"></legend>
+          <p class="hint" data-t="whoHint"></p>
+          <div id="people" style="display:grid;gap:12px"></div>
+          <button type="button" class="add" id="add" data-t="add"></button>
+          <p class="hint" id="maxNote" hidden data-t="max"></p>
+        </fieldset>
+
+        <label class="f"><span class="lbl" style="color:var(--ink)" data-t="allergies"></span>
+          <input type="text" id="allergies" data-ph="allergiesPh"></label>
+
+        <fieldset>
+          <legend data-t="qHelp"></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="help" value="yes"><span data-t="yesShort"></span></label>
+            <label class="choice"><input type="radio" name="help" value="no"><span data-t="noShort"></span></label>
+          </div>
+        </fieldset>
+
+        <div id="helpBox" class="sub" hidden>
+          <fieldset>
+            <legend data-t="qWhat"></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="helpWhat" value="transfer"><span data-t="transferOpt"></span></label>
+              <label class="choice"><input type="radio" name="helpWhat" value="stay"><span data-t="stayOpt"></span></label>
+              <label class="choice"><input type="radio" name="helpWhat" value="both"><span data-t="bothOpt"></span></label>
+            </div>
+          </fieldset>
+
+          <div id="stayBox" hidden style="display:grid;gap:26px">
+            <fieldset>
+              <legend data-t="qNights"></legend>
+              <p class="hint" data-t="nightsHint"></p>
+              <div class="choices" id="nights"></div>
+            </fieldset>
+            <fieldset>
+              <legend data-t="qRoom"></legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="room" value="2"><span>2</span></label>
+                <label class="choice"><input type="radio" name="room" value="3"><span>3</span></label>
+                <label class="choice"><input type="radio" name="room" value="other"><span data-t="other"></span></label>
+              </div>
+              <input type="text" id="roomOther" hidden data-ph="roomOtherPh">
+            </fieldset>
+            <fieldset>
+              <legend data-t="qSame"></legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="same" value="yes"><span data-t="yesShort"></span></label>
+                <label class="choice"><input type="radio" name="same" value="any"><span data-t="any"></span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <fieldset id="transferBox" hidden>
+            <legend data-t="qArrival"></legend>
+            <div class="row3">
+              <label class="f"><span data-t="date"></span><input type="date" id="arrDate" min="2027-07-01" max="2027-07-31"></label>
+              <label class="f"><span data-t="time"></span><input type="time" id="arrTime"></label>
+              <label class="f"><span data-t="airportLbl"></span><input type="text" id="arrAirport" value="Tirana (TIA)"></label>
+            </div>
+            <p class="lbl" style="margin:14px 0 0" data-t="qDeparture"></p>
+            <div class="row3">
+              <label class="f"><span data-t="date"></span><input type="date" id="depDate" min="2027-07-01" max="2027-07-31"></label>
+              <label class="f"><span data-t="time"></span><input type="time" id="depTime"></label>
+              <label class="f"><span data-t="airportLbl"></span><input type="text" id="depAirport" value="Tirana (TIA)"></label>
+            </div>
+          </fieldset>
+
+          <label class="f"><span data-t="phone"></span><input type="tel" id="phone" autocomplete="tel" placeholder="+43 …"></label>
+        </div>
+
+        <label class="f"><span class="lbl" style="color:var(--ink)" data-t="message"></span>
+          <textarea id="message"></textarea></label>
+      </div>
+
+
+      <p class="error" id="err" role="alert" hidden></p>
+      <button type="submit" class="btn send" id="send" hidden data-t="send"></button>
+    </form>
+
+    <div class="thanks" id="thanks" hidden>
+      <img src="img/disco.png" alt="">
+      <p id="thanksText"></p>
+    </div>
+  </section>
+
+  <section class="contact">
+    <h2 class="script" data-t="contactTitle"></h2>
+    <p data-t="contact"></p>
+    <div class="wa">
+      <a class="ghost" href="https://wa.me/4369910990440" target="_blank" rel="noopener">Valentina</a>
+      <a class="ghost" href="https://wa.me/436602553543" target="_blank" rel="noopener">Daniel</a>
+    </div>
+    <p class="script bye" data-t="bye"></p>
+  </section>
+</main>
+<footer><img src="img/initialen.png" alt="V &amp; D"></footer>
+
+<script>
+{
+// Google-Apps-Script-URL hier einsetzen, sobald die Tabelle steht. Leer = Testmodus.
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyJOeIPhEuNE1g8nuQ-stpUtQwTKQbiIu-gTM4hV-UhCAhjnr3q-zHu_c9zYQ8NoJZL/exec';
+// In der Claude-Vorschau sind externe Verbindungen gesperrt → dort nur Testmodus
+const PREVIEW = /claude/.test(location.hostname);
+
+const T = {
+de:{
+ invite:'Ihr seid herzlich eingeladen, mit uns unsere Hochzeit zu feiern!',
+ dateLong:'Samstag, 10. Juli 2027', country:'Lezhë, Albanien', countryOnly:'Albanien',
+ toRsvp:'Zu- oder absagen', deadline:'Bitte gebt uns bis 1. März 2027 Bescheid, ob ihr kommt.',
+ whereTitle:'Wann & wo', arrival:'Ankunft', ceremony:'Trauung',
+ outside:'Die Trauung findet draußen statt, danach feiern wir drinnen weiter.', maps:'In Google Maps öffnen',
+ travelTitle:'Anreise & Unterkunft', hAirport:'Flughafen', airport:'Der nächste Flughafen ist Tirana (TIA), etwa eine Stunde entfernt.',
+ hTransfer:'Transfer', transfer:'Ihr braucht einen Transfer vom Flughafen? Gebt unten im Formular eure An- und Abreise an, dann organisieren wir Hin- und Rückfahrt mit euch.',
+ hStay:'Unterkunft', stayHotel:'Im Hoteli Gjuetise selbst könnt ihr nur in der Hochzeitsnacht (Sa 10.07.) übernachten. Es gibt 70 Plätze, je nach Verfügbarkeit. Richtwert: ca. 70 € für 2 Personen bzw. 90 € für 3 Personen pro Nacht, inkl. Frühstück.',
+ stayShengjin:'Ihr kommt früher oder bleibt länger? Für die anderen Nächte helfen wir euch mit einer Unterkunft im Küstenort Shëngjin, etwa 15 Minuten entfernt. Dort gibt es auch günstigere Unterkünfte.',
+ stayPrice:'Um die Reservierung kümmern wir uns gerne für euch, die Übernachtung selbst übernehmt ihr.',
+ stayOther:'Ihr möchtet woanders buchen oder gleich ein paar Tage Urlaub dranhängen und habt Fragen? Meldet euch einfach bei uns.',
+ rsvpTitle:'Zu- oder Absage', qComing:'Kommt ihr?', yes:'Ja, wir kommen gerne', no:'Leider können wir nicht',
+ yourName:'Euer Name', who:'Wer kommt?', whoHint:'Bitte tragt alle Personen ein, auch Kinder.',
+ person:'Person', first:'Vorname', last:'Nachname', menu:'Menü', meat:'Fleisch', vegan:'Vegan', remove:'Entfernen',
+ add:'+ Person hinzufügen', max:'Maximal 6 Personen. Wenn ihr mehr seid, meldet euch bitte direkt bei uns.',
+ allergies:'Allergien', allergiesPh:'z. B. Nüsse (wer?)',
+ qHelp:'Braucht ihr Hilfe bei Transfer oder Unterkunft?', yesShort:'Ja', noShort:'Nein',
+ qWhat:'Wobei?', transferOpt:'Transfer', stayOpt:'Unterkunft', bothOpt:'Beides',
+ qNights:'Für welche Nächte?', nights:['Do 08.07.','Fr 09.07.','Sa 10.07. (Hochzeitsnacht)','So 11.07.','Mo 12.07.'],
+ nightsHint:'Im Hoteli Gjuetise nur in der Hochzeitsnacht, die anderen Nächte in Shëngjin.',
+ qRoom:'Personen pro Zimmer', other:'Anderes', roomOtherPh:'Wie viele?',
+ qSame:'Lieber alle Nächte am selben Ort (also auch die Hochzeitsnacht in Shëngjin)?', any:'Egal',
+ qArrival:'Ankunft', qDeparture:'Abreise', date:'Datum', time:'Uhrzeit', airportLbl:'Flughafen',
+ phone:'Telefon (WhatsApp) für Rückfragen', message:'Nachricht an uns (optional)', send:'Absenden', sending:'Wird gesendet …',
+ errComing:'Bitte wählt, ob ihr kommt.', errName:'Bitte tragt euren Namen ein.',
+ errPeople:'Bitte füllt bei jeder Person Vorname, Nachname und Menü aus.', errHelp:'Bitte beantwortet die Frage zu Transfer und Unterkunft.',
+ errWhat:'Bitte wählt, wobei ihr Hilfe braucht.', errSend:'Das hat leider nicht geklappt. Bitte versucht es nochmal oder schreibt uns auf WhatsApp.',
+ thanksYes:'Danke! Wir freuen uns riesig auf euch.', thanksNo:'Danke für eure Rückmeldung. Ihr werdet uns fehlen!',
+ contactTitle:'Fragen?', contact:'Schreibt uns einfach auf WhatsApp.', bye:'Wir freuen uns auf dein/euer Kommen!'
+},
+sq:{
+ invite:'Ju ftojmë me gjithë zemër të festoni me ne dasmën tonë!',
+ dateLong:'E shtunë, 10 korrik 2027', country:'Lezhë, Shqipëri', countryOnly:'Shqipëri',
+ toRsvp:'Konfirmo pjesëmarrjen', deadline:'Ju lutemi konfirmoni pjesëmarrjen deri më 1 mars 2027.',
+ whereTitle:'Kur & ku', arrival:'Mbërritja', ceremony:'Ceremonia',
+ outside:'Ceremonia mbahet jashtë, pastaj festa vazhdon brenda.', maps:'Hape në Google Maps',
+ travelTitle:'Udhëtimi & akomodimi', hAirport:'Aeroporti', airport:'Aeroporti më i afërt është Tirana (TIA), rreth një orë larg.',
+ hTransfer:'Transferi', transfer:'Ju duhet transfer nga aeroporti? Shkruani mbërritjen dhe nisjen tuaj në formularin më poshtë dhe ne ju ndihmojmë me transferin vajtje-ardhje.',
+ hStay:'Akomodimi', stayHotel:'Në Hoteli Gjuetise mund të flini vetëm natën e dasmës (e shtunë, 10.07.). Ka 70 vende, sipas disponueshmërisë. Çmimi afërsisht: 70 € për 2 persona ose 90 € për 3 persona për natë, me mëngjes.',
+ stayShengjin:'Vini më herët ose qëndroni më gjatë? Për netët e tjera ju ndihmojmë me akomodim në Shëngjin, rreth 15 minuta larg. Atje ka edhe akomodime më të lira.',
+ stayPrice:'Për rezervimin kujdesemi ne me kënaqësi, ndërsa akomodimin e paguani ju.',
+ stayOther:'Doni të rezervoni diku tjetër ose të bëni edhe pak pushime dhe keni pyetje? Na shkruani.',
+ rsvpTitle:'Konfirmimi', qComing:'A do të vini?', yes:'Po, vijmë me kënaqësi', no:'Fatkeqësisht nuk mundemi',
+ yourName:'Emri juaj', who:'Kush vjen?', whoHint:'Ju lutemi shkruani të gjithë personat, edhe fëmijët.',
+ person:'Personi', first:'Emri', last:'Mbiemri', menu:'Menyja', meat:'Mish', vegan:'Vegan', remove:'Hiq',
+ add:'+ Shto person', max:'Maksimumi 6 persona. Nëse jeni më shumë, na shkruani direkt.',
+ allergies:'Alergji', allergiesPh:'p.sh. arra (kush?)',
+ qHelp:'Ju duhet ndihmë me transferin ose akomodimin?', yesShort:'Po', noShort:'Jo',
+ qWhat:'Për çfarë?', transferOpt:'Transfer', stayOpt:'Akomodim', bothOpt:'Të dyja',
+ qNights:'Për cilat netë?', nights:['E enjte 08.07.','E premte 09.07.','E shtunë 10.07. (nata e dasmës)','E diel 11.07.','E hënë 12.07.'],
+ nightsHint:'Në Hoteli Gjuetise vetëm natën e dasmës, netët e tjera në Shëngjin.',
+ qRoom:'Persona për dhomë', other:'Tjetër', roomOtherPh:'Sa?',
+ qSame:'Preferoni të gjitha netët në të njëjtin vend (pra edhe natën e dasmës në Shëngjin)?', any:'S\'ka rëndësi',
+ qArrival:'Mbërritja', qDeparture:'Nisja', date:'Data', time:'Ora', airportLbl:'Aeroporti',
+ phone:'Telefoni (WhatsApp) për t\'ju kontaktuar', message:'Mesazh për ne (opsional)', send:'Dërgo', sending:'Po dërgohet …',
+ errComing:'Ju lutemi zgjidhni nëse vini.', errName:'Ju lutemi shkruani emrin tuaj.',
+ errPeople:'Ju lutemi plotësoni emrin, mbiemrin dhe menynë për çdo person.', errHelp:'Ju lutemi përgjigjuni pyetjes për transferin dhe akomodimin.',
+ errWhat:'Ju lutemi zgjidhni për çfarë ju duhet ndihmë.', errSend:'Diçka nuk shkoi. Provoni përsëri ose na shkruani në WhatsApp.',
+ thanksYes:'Faleminderit! Mezi presim t\'ju kemi me ne!', thanksNo:'Faleminderit që na njoftuat. Do të na mungoni!',
+ contactTitle:'Pyetje?', contact:'Na shkruani në WhatsApp.', bye:'Mezi presim t\'ju kemi me ne!'
+},
+en:{
+ invite:'You are warmly invited to celebrate our wedding with us!',
+ dateLong:'Saturday, 10 July 2027', country:'Lezhë, Albania', countryOnly:'Albania',
+ toRsvp:'RSVP', deadline:'Please RSVP by 1 March 2027.',
+ whereTitle:'When & where', arrival:'Arrival', ceremony:'Ceremony',
+ outside:'The ceremony takes place outdoors, then we move inside to celebrate.', maps:'Open in Google Maps',
+ travelTitle:'Travel & stay', hAirport:'Airport', airport:'The nearest airport is Tirana (TIA), about an hour away.',
+ hTransfer:'Transfer', transfer:'Need a transfer from the airport? Add your arrival and departure details in the form below and we\'ll help with both ways.',
+ hStay:'Accommodation', stayHotel:'You can stay at Hoteli Gjuetise itself on the wedding night only (Sat 10 July). There are 70 places, subject to availability. Approx. €70 for 2 people or €90 for 3 people per night, breakfast included.',
+ stayShengjin:'Arriving earlier or staying longer? For the other nights we\'ll help you find a place in the seaside town of Shëngjin, about 15 minutes away, which also has more affordable options.',
+ stayPrice:'We\'re happy to take care of the booking for you; the stay itself is on you.',
+ stayOther:'Want to stay somewhere else or make a holiday of it and have questions? Just get in touch.',
+ rsvpTitle:'RSVP', qComing:'Will you join us?', yes:'Yes, we\'ll be there', no:'Sadly, we can\'t make it',
+ yourName:'Your name', who:'Who\'s coming?', whoHint:'Please add everyone, including children.',
+ person:'Guest', first:'First name', last:'Last name', menu:'Menu', meat:'Meat', vegan:'Vegan', remove:'Remove',
+ add:'+ Add guest', max:'Up to 6 guests. If you are more, please message us directly.',
+ allergies:'Allergies', allergiesPh:'e.g. nuts (who?)',
+ qHelp:'Do you need help with transfer or accommodation?', yesShort:'Yes', noShort:'No',
+ qWhat:'With what?', transferOpt:'Transfer', stayOpt:'Accommodation', bothOpt:'Both',
+ qNights:'Which nights?', nights:['Thu 8 July','Fri 9 July','Sat 10 July (wedding night)','Sun 11 July','Mon 12 July'],
+ nightsHint:'Hoteli Gjuetise for the wedding night only, other nights in Shëngjin.',
+ qRoom:'People per room', other:'Other', roomOtherPh:'How many?',
+ qSame:'Prefer all nights in the same place (i.e. the wedding night in Shëngjin too)?', any:'Doesn\'t matter',
+ qArrival:'Arrival', qDeparture:'Departure', date:'Date', time:'Time', airportLbl:'Airport',
+ phone:'Phone (WhatsApp) so we can reach you', message:'A message for us (optional)', send:'Send', sending:'Sending …',
+ errComing:'Please let us know if you\'re coming.', errName:'Please enter your name.',
+ errPeople:'Please fill in first name, last name and menu for each guest.', errHelp:'Please answer the transfer and accommodation question.',
+ errWhat:'Please choose what you need help with.', errSend:'Something went wrong. Please try again or message us on WhatsApp.',
+ thanksYes:'Thank you! We can\'t wait to celebrate with you.', thanksNo:'Thank you for letting us know. We\'ll miss you!',
+ contactTitle:'Questions?', contact:'Just message us on WhatsApp.', bye:'We look forward to celebrating with you!'
+}};
+const NIGHT_KEYS = ['2027-07-08','2027-07-09','2027-07-10','2027-07-11','2027-07-12'];
+const MAX = 6;
+let lang = 'de';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const t = k => T[lang][k];
+
+// Personen
+const people = $('#people');
+function personHTML(i){
+  return `<div class="person" data-i="${i}">
+    <div class="top"><b><span data-t="person"></span> <span class="n"></span></b>
+      <button type="button" class="rm" data-t="remove"></button></div>
+    <div class="row">
+      <label class="f"><span data-t="first"></span><input type="text" class="first" autocomplete="off"></label>
+      <label class="f"><span data-t="last"></span><input type="text" class="last" autocomplete="off"></label>
+    </div>
+    <div><span class="f" style="display:block;margin-bottom:6px;font-size:15px;color:var(--soft)" data-t="menu"></span>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="menu${i}" value="meat"><span data-t="meat"></span></label>
+        <label class="choice"><input type="radio" name="menu${i}" value="vegan"><span data-t="vegan"></span></label>
+      </div></div></div>`;
+}
+let pid = 0;
+function addPerson(){
+  if (people.children.length >= MAX) return;
+  people.insertAdjacentHTML('beforeend', personHTML(pid++));
+  renumber(); apply();
+}
+function renumber(){
+  const ps = [...people.children];
+  ps.forEach((p,i)=>{ p.querySelector('.n').textContent = i+1; p.querySelector('.rm').hidden = ps.length===1; });
+  $('#add').disabled = ps.length >= MAX;
+  $('#maxNote').hidden = ps.length < MAX;
+}
+people.addEventListener('click', e=>{
+  if (e.target.classList.contains('rm')) { e.target.closest('.person').remove(); renumber(); }
+});
+$('#add').addEventListener('click', addPerson);
+
+// Nächte
+$('#nights').innerHTML = NIGHT_KEYS.map((k,i)=>`<label class="choice"><input type="checkbox" name="night" value="${k}"><span data-night="${i}"></span></label>`).join('');
+
+// Sprache
+function apply(){
+  document.documentElement.lang = lang;
+  $$('[data-t]').forEach(el=>{ el.textContent = t(el.dataset.t); });
+  $$('[data-ph]').forEach(el=>{ el.placeholder = t(el.dataset.ph); });
+  $$('[data-night]').forEach(el=>{ el.textContent = t('nights')[+el.dataset.night]; });
+  $$('.switch button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===lang));
+  if (!$('#thanks').hidden) $('#thanksText').textContent = t(sentComing==='yes'?'thanksYes':'thanksNo');
+  if (!$('#err').hidden && lastErr) $('#err').textContent = t(lastErr);
+}
+function setLang(l){
+  lang = l; apply();
+  try{ localStorage.setItem('vd-lang', l); }catch(e){}
+}
+$$('.langs button').forEach(b=>b.addEventListener('click',()=>{
+  setLang(b.dataset.lang); $('#splash').classList.add('out'); window.scrollTo(0,0);
+}));
+$$('.switch button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+
+// Bedingte Felder
+const val = n => (document.querySelector(`input[name="${n}"]:checked`)||{}).value;
+function update(){
+  const c = val('coming'), h = val('help'), w = val('helpWhat');
+  $('#yesBox').hidden = c!=='yes';
+  $('#noBox').hidden = c!=='no';
+  $('#send').hidden = !c;
+  $('#helpBox').hidden = !(c==='yes' && h==='yes');
+  $('#stayBox').hidden = !(w==='stay'||w==='both');
+  $('#transferBox').hidden = !(w==='transfer'||w==='both');
+  $('#roomOther').hidden = val('room')!=='other';
+}
+$('#form').addEventListener('change', update);
+
+// Absenden
+let lastErr = null, sentComing = null;
+function fail(k){ lastErr = k; const e=$('#err'); e.textContent=t(k); e.hidden=false; return false; }
+function collect(){
+  const coming = val('coming');
+  if (!coming) return fail('errComing');
+  const d = { timestamp:new Date().toISOString(), language:lang, coming };
+  if (coming==='no'){
+    d.name = $('#noName').value.trim();
+    if (!d.name) return fail('errName');
+    return d;
+  }
+  d.guests = [...people.children].map(p=>({
+    first:p.querySelector('.first').value.trim(), last:p.querySelector('.last').value.trim(),
+    menu:(p.querySelector('input[type=radio]:checked')||{}).value||''
+  }));
+  if (d.guests.some(g=>!g.first||!g.last||!g.menu)) return fail('errPeople');
+  d.allergies = $('#allergies').value.trim();
+  d.message = $('#message').value.trim();
+  d.help = val('help');
+  if (!d.help) return fail('errHelp');
+  if (d.help==='yes'){
+    d.helpWhat = val('helpWhat');
+    if (!d.helpWhat) return fail('errWhat');
+    d.phone = $('#phone').value.trim();
+    if (d.helpWhat!=='transfer'){
+      d.nights = $$('input[name=night]:checked').map(i=>i.value);
+      d.room = val('room')==='other' ? $('#roomOther').value.trim() : (val('room')||'');
+      d.sameplace = val('same')||'';
+    }
+    if (d.helpWhat!=='stay'){
+      d.arrivalDate = $('#arrDate').value; d.arrivalTime = $('#arrTime').value; d.arrivalAirport = $('#arrAirport').value.trim();
+      d.departureDate = $('#depDate').value; d.departureTime = $('#depTime').value; d.departureAirport = $('#depAirport').value.trim();
+    }
+  }
+  return d;
+}
+$('#form').addEventListener('submit', async e=>{
+  e.preventDefault();
+  $('#err').hidden = true; lastErr = null;
+  const d = collect(); if (!d) return;
+  const btn = $('#send'); btn.disabled = true; btn.textContent = t('sending');
+  try{
+    if (SHEET_URL && !PREVIEW){
+      await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+    } else {
+      console.log('Testmodus – würde senden:', d);
+      await new Promise(r=>setTimeout(r,500));
+    }
+    sentComing = d.coming;
+    $('#form').hidden = true; $('#thanks').hidden = false;
+    $('#thanksText').textContent = t(d.coming==='yes'?'thanksYes':'thanksNo');
+    $('#rsvp').scrollIntoView();
+  }catch(err){
+    fail('errSend');
+  }finally{
+    btn.disabled = false; btn.textContent = t('send');
+  }
+});
+
+// Start
+addPerson();
+update();
+let saved = null; try{ saved = localStorage.getItem('vd-lang'); }catch(e){}
+apply();
+}
+</script>
+</body>
+</html>
