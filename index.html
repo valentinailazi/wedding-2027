@@ -85,11 +85,17 @@ legend,.lbl{font-weight:500;font-size:17px;margin-bottom:10px;padding:0}
 .choices{display:flex;flex-wrap:wrap;gap:10px}
 .choice{position:relative}
 .choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.choice span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border:1px solid var(--line);background:var(--paper);border-radius:999px;font-size:16px;transition:all .15s}
-.choice input:checked+span{background:var(--olive);border-color:var(--olive);color:var(--bg)}
+.choice span{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px 18px 10px 14px;border:1px solid var(--line);background:var(--paper);border-radius:6px;font-size:16px;transition:border-color .15s,background .15s}
+.choice span::before{content:"";flex:none;width:18px;height:18px;border:1.5px solid var(--olive);border-radius:50%;background:var(--paper);transition:box-shadow .15s}
+.choice input[type=checkbox]+span::before{border-radius:4px}
+.choice input:checked+span{border-color:var(--olive);background:#f1f2ea}
+.choice input[type=radio]:checked+span::before{box-shadow:inset 0 0 0 4px var(--paper);background:var(--olive)}
+.choice input[type=checkbox]:checked+span::before{background:var(--olive) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fffdf8' stroke-width='2'/%3E%3C/svg%3E") center/14px no-repeat}
 .choice input:focus-visible+span{outline:2px solid var(--olive);outline-offset:3px}
 .big .choice{flex:1 1 220px}
-.big .choice span{min-height:56px;font-size:17px}
+.big .choice span{min-height:56px;font-size:17px;justify-content:center;border-radius:999px;padding:10px 20px}
+.big .choice span::before{display:none}
+.big .choice input:checked+span{background:var(--olive);border-color:var(--olive);color:var(--bg)}
 input[type=text],input[type=tel],input[type=date],input[type=time],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:11px 13px;min-height:46px}
 input:focus,textarea:focus{outline:2px solid var(--olive);outline-offset:0;border-color:var(--olive)}
 textarea{min-height:96px;resize:vertical}
@@ -432,7 +438,7 @@ function personHTML(i){
     </div>
     <div><span class="f" style="display:block;margin-bottom:6px;font-size:15px;color:var(--soft)" data-t="menu"></span>
       <div class="choices">
-        <label class="choice"><input type="radio" name="menu${i}" value="meat"><span data-t="meat"></span></label>
+        <label class="choice"><input type="radio" name="menu${i}" value="meat" checked><span data-t="meat"></span></label>
         <label class="choice"><input type="radio" name="menu${i}" value="vegan"><span data-t="vegan"></span></label>
       </div></div></div>`;
 }
